@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function rasterGraphic(inst: p5) {
-    p = inst;
+export default function rasterGraphic(p: p5) {
     let img: p5.Image;
     let cols: number;
     let rows: number;
@@ -14,7 +11,7 @@ export default function rasterGraphic(inst: p5) {
         p.createCanvas(600, 600);
         cols = p.width / size;
         rows = p.height / size;
-        img = await p.loadImage("/images/monalisa.webp");
+        img = await p.loadImage(`${import.meta.env.BASE_URL}images/monalisa.webp`);
         p.rectMode(p.CENTER);
 
         for (let i = 0; i < cols; i++) {

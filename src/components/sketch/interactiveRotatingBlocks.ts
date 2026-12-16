@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function interactiveRotatingBlocks(inst: p5) {
-    p = inst;
+export default function interactiveRotatingBlocks(p: p5) {
 
     let cols: number;
     let rows: number;
@@ -35,53 +32,53 @@ export default function interactiveRotatingBlocks(inst: p5) {
             blocks[i].display();
         }
     };
-}
 
-class Block {
-    x: number;
-    y: number;
-    size: number;
-    angle: number;
-    isHit: boolean;
+    class Block {
+        x: number;
+        y: number;
+        size: number;
+        angle: number;
+        isHit: boolean;
 
-    constructor(x: number, y: number, size: number) {
-        this.x = x;
-        this.y = y;
-        this.size = size;
-        this.angle = 0;
-        this.isHit = false;
-    }
-
-    update() {
-        let d = p.dist(this.x, this.y, p.mouseX, p.mouseY);
-        if (d < 40) {
-            this.isHit = true;
-        } else {
+        constructor(x: number, y: number, size: number) {
+            this.x = x;
+            this.y = y;
+            this.size = size;
+            this.angle = 0;
             this.isHit = false;
         }
 
-    }
+        update() {
+            let d = p.dist(this.x, this.y, p.mouseX, p.mouseY);
+            if (d < 40) {
+                this.isHit = true;
+            } else {
+                this.isHit = false;
+            }
 
-    display() {
-        if (this.isHit) {
-            this.angle += 4;
-            if (this.angle > 45) {
-                this.angle = 45;
-            }
-        } else {
-            this.angle -= 1;
-            if (this.angle < 0) {
-                this.angle = 0;
-            }
         }
-        let strokeColor = this.angle > 0 ? 255 : 100;
-        p.push();
-        p.translate(this.x, this.y);
-        p.rotate(this.angle);
-        p.noFill();
-        p.stroke(strokeColor);
-        p.rect(0, 0, this.size, this.size);
-        p.pop();
-    }
 
+        display() {
+            if (this.isHit) {
+                this.angle += 4;
+                if (this.angle > 45) {
+                    this.angle = 45;
+                }
+            } else {
+                this.angle -= 1;
+                if (this.angle < 0) {
+                    this.angle = 0;
+                }
+            }
+            let strokeColor = this.angle > 0 ? 255 : 100;
+            p.push();
+            p.translate(this.x, this.y);
+            p.rotate(this.angle);
+            p.noFill();
+            p.stroke(strokeColor);
+            p.rect(0, 0, this.size, this.size);
+            p.pop();
+        }
+
+    }
 }

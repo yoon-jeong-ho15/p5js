@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function movingStar(inst: p5) {
-    p = inst;
+export default function movingStar(p: p5) {
 
     let outer: Star[] = [];
     let outerNum = 12;
@@ -47,31 +44,31 @@ export default function movingStar(inst: p5) {
         }
     }
 
-}
 
-class Star {
-    angle: number;
-    r: number;
-    x: number;
-    y: number;
+    class Star {
+        angle: number;
+        r: number;
+        x: number;
+        y: number;
 
-    constructor(angle: number, inner: boolean) {
-        this.angle = angle;
-        if (inner) {
-            this.r = 75;
-        } else {
-            this.r = 150;
+        constructor(angle: number, inner: boolean) {
+            this.angle = angle;
+            if (inner) {
+                this.r = 75;
+            } else {
+                this.r = 150;
+            }
+            this.x = 0;
+            this.y = 0;
         }
-        this.x = 0;
-        this.y = 0;
-    }
 
-    update() {
-        this.x = this.r * Math.cos(this.angle);
-        this.y = this.r * Math.sin(this.angle);
-    }
+        update() {
+            this.x = this.r * Math.cos(this.angle);
+            this.y = this.r * Math.sin(this.angle);
+        }
 
-    display() {
-        // p.ellipse(this.x, this.y, 5, 5);
+        display() {
+            // p.ellipse(this.x, this.y, 5, 5);
+        }
     }
 }

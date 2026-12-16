@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function arc(inst: p5) {
-    p = inst;
+export default function arc(p: p5) {
 
     const r = 150;
     let dots: Dot[] = [];
@@ -31,43 +28,43 @@ export default function arc(inst: p5) {
             d.display();
         });
     };
-}
 
-class Dot {
-    x: number = 0;
-    y: number = 0;
-    r: number;
-    t: number;
-    max: number;
-    dir = 1;
+    class Dot {
+        x: number = 0;
+        y: number = 0;
+        r: number;
+        t: number;
+        max: number;
+        dir = 1;
 
 
-    constructor(r: number, t: number, max: number) {
-        this.r = r;
-        this.t = t;
-        this.max = max;
-    }
-
-    update(speed: number) {
-        this.x = this.r * p.cos(this.t);
-        this.y = this.r * p.sin(this.t);
-
-        this.t += speed * this.dir;
-
-        if (this.t >= this.max) {
-            this.t = this.max;
-            this.dir = -1;
+        constructor(r: number, t: number, max: number) {
+            this.r = r;
+            this.t = t;
+            this.max = max;
         }
-        if (this.t <= 0) {
-            this.t = 0;
-            this.dir = 1;
-        }
-    }
 
-    display() {
-        p.fill(255);
-        p.stroke(0);
-        p.strokeWeight(1.5);
-        p.ellipse(this.x, this.y, 20, 20);
+        update(speed: number) {
+            this.x = this.r * p.cos(this.t);
+            this.y = this.r * p.sin(this.t);
+
+            this.t += speed * this.dir;
+
+            if (this.t >= this.max) {
+                this.t = this.max;
+                this.dir = -1;
+            }
+            if (this.t <= 0) {
+                this.t = 0;
+                this.dir = 1;
+            }
+        }
+
+        display() {
+            p.fill(255);
+            p.stroke(0);
+            p.strokeWeight(1.5);
+            p.ellipse(this.x, this.y, 20, 20);
+        }
     }
 }

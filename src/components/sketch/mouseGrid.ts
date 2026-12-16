@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function mouseGrid(inst: p5) {
-    p = inst;
+export default function mouseGrid(p: p5) {
 
     let cols: number;
     let rows: number;

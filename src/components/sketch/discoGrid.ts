@@ -1,11 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function discoGrid(inst: p5) {
-    p = inst;
-
-    let sizes: number[][] = [];
+export default function discoGrid(p: p5) {
     let cols: number;
     let rows: number;
     let size: number = 10;

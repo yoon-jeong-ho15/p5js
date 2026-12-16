@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function rainbowCircle(inst: p5) {
-    p = inst;
+export default function rainbowCircle(p: p5) {
 
     let count = 12;
     let circles: Circle[] = [];
@@ -40,40 +37,40 @@ export default function rainbowCircle(inst: p5) {
         p.pop();
     }
 
-}
 
-class Circle {
-    r: number;
-    angle: number;
-    size: number;
-    direction: number;
-    color: p5.Color;
-    x: number;
-    y: number;
+    class Circle {
+        r: number;
+        angle: number;
+        size: number;
+        direction: number;
+        color: p5.Color;
+        x: number;
+        y: number;
 
-    constructor(angle: number, color: p5.Color) {
-        this.r = 100;
-        this.angle = angle;
-        this.size = 100;
-        this.direction = -1;
-        this.color = color;
-        this.x = 0;
-        this.y = 0;
-    }
-
-    update() {
-        this.x = this.r * Math.cos(this.angle);
-        this.y = this.r * Math.sin(this.angle);
-
-        if (this.r < 0 || this.r > 100) {
-            this.direction = this.direction * -1;
+        constructor(angle: number, color: p5.Color) {
+            this.r = 100;
+            this.angle = angle;
+            this.size = 100;
+            this.direction = -1;
+            this.color = color;
+            this.x = 0;
+            this.y = 0;
         }
-        this.r = this.r + this.direction;
 
-    }
+        update() {
+            this.x = this.r * Math.cos(this.angle);
+            this.y = this.r * Math.sin(this.angle);
 
-    display() {
-        p.fill(this.color);
-        p.ellipse(this.x, this.y, this.size, this.size);
+            if (this.r < 0 || this.r > 100) {
+                this.direction = this.direction * -1;
+            }
+            this.r = this.r + this.direction;
+
+        }
+
+        display() {
+            p.fill(this.color);
+            p.ellipse(this.x, this.y, this.size, this.size);
+        }
     }
-}   
+}

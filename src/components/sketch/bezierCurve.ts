@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function bezierCurve(inst: p5) {
-    p = inst;
+export default function bezierCurve(p: p5) {
     let x1: number;
     let y1: number;
     let x2: number;

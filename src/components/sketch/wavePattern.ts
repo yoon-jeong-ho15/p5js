@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function wavePattern(inst: p5) {
-    p = inst;
+export default function wavePattern(p: p5) {
 
     let grid: Cell[][] = [];
     let cols = 25;
@@ -36,33 +33,33 @@ export default function wavePattern(inst: p5) {
             }
         }
     };
-}
 
-class Cell {
-    r: number;
-    angle: number;
-    x: number;
-    y: number;
-    x0: number;
-    y0: number;
+    class Cell {
+        r: number;
+        angle: number;
+        x: number;
+        y: number;
+        x0: number;
+        y0: number;
 
-    constructor(x0: number, y0: number, r: number, angle: number) {
-        this.r = r;
-        this.angle = angle;
-        this.x0 = x0;
-        this.y0 = y0;
-        this.x = 0;
-        this.y = 0;
-    }
+        constructor(x0: number, y0: number, r: number, angle: number) {
+            this.r = r;
+            this.angle = angle;
+            this.x0 = x0;
+            this.y0 = y0;
+            this.x = 0;
+            this.y = 0;
+        }
 
-    update() {
-        this.x = this.r * Math.cos(this.angle);
-        this.y = this.r * Math.sin(this.angle);
-        this.angle += 0.04;
-    }
+        update() {
+            this.x = this.r * Math.cos(this.angle);
+            this.y = this.r * Math.sin(this.angle);
+            this.angle += 0.04;
+        }
 
-    display() {
-        // p.line(this.x0, this.y0, this.x + this.x0, this.y + this.y0);
-        p.ellipse(this.x + this.x0, this.y + this.y0, 4, 4);
+        display() {
+            // p.line(this.x0, this.y0, this.x + this.x0, this.y + this.y0);
+            p.ellipse(this.x + this.x0, this.y + this.y0, 4, 4);
+        }
     }
 }

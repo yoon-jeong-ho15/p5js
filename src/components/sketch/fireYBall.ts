@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function fireYBall(inst: p5) {
-    p = inst;
+export default function fireYBall(p: p5) {
 
     let pos: number[] = [];
     let vel: number[] = [];

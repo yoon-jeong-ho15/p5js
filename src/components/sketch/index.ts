@@ -1,72 +1,19 @@
-import oneWithEverything from "./oneWithEverything";
-import initials from "./initials";
-import kaleidoscope from "./kaleidoscope";
-import wavePattern from "./wavePattern";
-import rainbowCircle from "./rainbowCircle";
-import movingStar from "./movingStar";
-import circularGrid from "./circularGrid";
-import snakeGame from "./snakeGame";
-import mouseGrid from "./mouseGrid";
-import mouseFollowingDial from "./mouseFollowingDial";
-import ticTacToe from "./ticTacToe";
-import fireYBall from "./fireYBall";
-import fan from "./fan";
-import clock from "./clock";
-import mouseFollowingDots from "./mouseFollowingDots";
-import mouseGridInteraction from "./mouseGridInteraction";
-import interactiveCollidingObjects from "./interactiveCollidingObjects";
-import rasterGraphic from "./rasterGraphic";
-import perlinNoise from "./perlinNoise";
-import bezierCurve from "./bezierCurve";
-import discoGrid from "./discoGrid";
-import interactiveRotatingBlocks from "./interactiveRotatingBlocks";
-import ripple from "./ripple";
-import progress from "./progress";
-import rippleGrid from "./rippleGrid";
-import rotatingCircles from "./rotatingCircles";
-import rotatingCircles2 from "./rotatingCircles2";
-import generativeTypography from "./generativeTypography";
-import eight from "./eight";
-import eight2 from "./eight2";
-import eightWorm from "./eight3";
-import arc from "./arc";
-import arc2 from "./arc2";
-import hiddenMessageDisplay from "./hiddenMessageDisplay";
+import type p5 from "p5";
 
-export {
-    oneWithEverything,
-    initials,
-    kaleidoscope,
-    wavePattern,
-    rainbowCircle,
-    movingStar,
-    circularGrid,
-    snakeGame,
-    mouseGrid,
-    mouseFollowingDial,
-    ticTacToe,
-    fireYBall,
-    fan,
-    clock,
-    mouseFollowingDots,
-    mouseGridInteraction,
-    interactiveCollidingObjects,
-    rasterGraphic,
-    perlinNoise,
-    bezierCurve,
-    discoGrid,
-    interactiveRotatingBlocks,
-    ripple,
-    progress,
-    rippleGrid,
-    rotatingCircles,
-    rotatingCircles2,
-    generativeTypography,
-    eight,
-    eight2,
-    eightWorm,
-    arc,
-    arc2,
-    hiddenMessageDisplay
-};
+export type Sketch = (p: p5) => void;
+export type SketchLoader = () => Promise<Sketch>;
 
+// 이 폴더에 .ts 파일을 추가하면 자동으로 등록됩니다. 이름 = 파일명.
+// 각 스케치는 선택될 때 처음 로드되는 별도 청크가 됩니다.
+const modules = import.meta.glob<Sketch>(["./*.ts", "!./index.ts"], {
+    import: "default",
+});
+
+export const sketches: Record<string, SketchLoader> = Object.fromEntries(
+    Object.entries(modules).map(([path, load]) => [
+        path.slice("./".length, -".ts".length),
+        load,
+    ]),
+);
+
+export const sketchNames = Object.keys(sketches);

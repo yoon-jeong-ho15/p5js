@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function rotatingCircles2(inst: p5) {
-    p = inst;
+export default function rotatingCircles2(p: p5) {
 
     let count = 9;
     let arr: CircleArray[] = [];
