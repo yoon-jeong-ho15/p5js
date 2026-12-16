@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function circularGrid(inst: p5) {
-    p = inst;
+export default function circularGrid(p: p5) {
 
     let spacing = 10;
     let cols: number;

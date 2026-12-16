@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function clock(inst: p5) {
-    p = inst;
+export default function clock(p: p5) {
 
     let hLength = 60;
     let mLength = 75;

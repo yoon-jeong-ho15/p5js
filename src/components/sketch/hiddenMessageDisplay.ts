@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function hiddenMessageDisplay(inst: p5) {
-    p = inst;
+export default function hiddenMessageDisplay(p: p5) {
 
     let cols: number;
     let rows: number;

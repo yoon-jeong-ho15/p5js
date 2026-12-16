@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function eight(inst: p5) {
-    p = inst;
+export default function eight(p: p5) {
 
     const r = 120;
     let dots: Dot[] = [];
@@ -31,40 +28,40 @@ export default function eight(inst: p5) {
         });
 
     };
-}
 
-class Dot {
-    x: number;
-    y: number;
-    r: number;
-    t: number;
-    max: number;
+    class Dot {
+        x: number;
+        y: number;
+        r: number;
+        t: number;
+        max: number;
 
-    constructor(x: number, y: number, r: number, t: number, max: number) {
-        this.x = x;
-        this.y = y;
-        this.r = r;
-        this.t = t;
-        this.max = max;
-    }
-
-    update(speed: number) {
-        if (this.t < this.max / 2) {
-            this.x = this.r * p.cos(this.t) - this.r;
-            this.y = this.r * p.sin(this.t);
-        } else {
-            this.x = -this.r * p.cos(this.t) + this.r;
-            this.y = this.r * p.sin(this.t);
+        constructor(x: number, y: number, r: number, t: number, max: number) {
+            this.x = x;
+            this.y = y;
+            this.r = r;
+            this.t = t;
+            this.max = max;
         }
 
-        this.t += speed;
-        if (this.t >= this.max) {
-            this.t -= this.max;
-        }
-    }
+        update(speed: number) {
+            if (this.t < this.max / 2) {
+                this.x = this.r * p.cos(this.t) - this.r;
+                this.y = this.r * p.sin(this.t);
+            } else {
+                this.x = -this.r * p.cos(this.t) + this.r;
+                this.y = this.r * p.sin(this.t);
+            }
 
-    display() {
-        p.fill(255);
-        p.ellipse(this.x, this.y, 20, 20);
+            this.t += speed;
+            if (this.t >= this.max) {
+                this.t -= this.max;
+            }
+        }
+
+        display() {
+            p.fill(255);
+            p.ellipse(this.x, this.y, 20, 20);
+        }
     }
 }

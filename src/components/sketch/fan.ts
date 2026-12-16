@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function fan(inst: p5) {
-    p = inst;
+export default function fan(p: p5) {
 
     let count = 14;
     let space = 25;

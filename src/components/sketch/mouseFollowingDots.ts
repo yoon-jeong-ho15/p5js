@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function mouseFollowingDots(inst: p5) {
-    p = inst;
+export default function mouseFollowingDots(p: p5) {
 
     let cols = 30;
     let rows = 30;
@@ -36,31 +33,31 @@ export default function mouseFollowingDots(inst: p5) {
         }
     }
 
-}
 
-class Dot {
-    xo: number;
-    yo: number;
-    x: number;
-    y: number;
-    r: number;
-    angle: number;
+    class Dot {
+        xo: number;
+        yo: number;
+        x: number;
+        y: number;
+        r: number;
+        angle: number;
 
-    constructor(xo: number, yo: number) {
-        this.xo = xo;
-        this.yo = yo;
-        this.x = 0;
-        this.y = 0;
-        this.r = 30;
-        this.angle = 0;
-    }
+        constructor(xo: number, yo: number) {
+            this.xo = xo;
+            this.yo = yo;
+            this.x = 0;
+            this.y = 0;
+            this.r = 30;
+            this.angle = 0;
+        }
 
-    rotate(angle: number) {
-        this.x = this.r * p.cos(angle);
-        this.y = this.r * p.sin(angle);
-    }
+        rotate(angle: number) {
+            this.x = this.r * p.cos(angle);
+            this.y = this.r * p.sin(angle);
+        }
 
-    display() {
-        p.ellipse(this.x + this.xo, this.y + this.yo, 2, 2);
+        display() {
+            p.ellipse(this.x + this.xo, this.y + this.yo, 2, 2);
+        }
     }
 }

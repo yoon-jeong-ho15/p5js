@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function generativeTypography(inst: p5) {
-    p = inst;
+export default function generativeTypography(p: p5) {
 
     let arcs: Arc[][] = [];
     let cols: number;
@@ -14,7 +11,7 @@ export default function generativeTypography(inst: p5) {
     p.setup = async () => {
         p.createCanvas(600, 600);
         p.angleMode(p.DEGREES);
-        img = await p.loadImage("images/a.webp");
+        img = await p.loadImage(`${import.meta.env.BASE_URL}images/a.webp`);
         img.resize(600, 0);
 
         cols = p.width / size;
@@ -45,33 +42,32 @@ export default function generativeTypography(inst: p5) {
         }
 
     }
-}
 
-class Arc {
-    x: number;
-    y: number;
-    d: number;
-    start: number;
-    stop: number;
-    b: number;
-    c: number;
+    class Arc {
+        x: number;
+        y: number;
+        d: number;
+        start: number;
+        stop: number;
+        b: number;
+        c: number;
 
-    constructor(x: number, y: number, d: number, start: number, stop: number, b: number) {
-        this.x = x;
-        this.y = y;
-        this.d = d;
-        this.start = start;
-        this.stop = stop;
-        this.b = b;
-        this.c = Math.floor(p.random(7));
+        constructor(x: number, y: number, d: number, start: number, stop: number, b: number) {
+            this.x = x;
+            this.y = y;
+            this.d = d;
+            this.start = start;
+            this.stop = stop;
+            this.b = b;
+            this.c = Math.floor(p.random(7));
+        }
+
+        display() {
+            let colors = ["#abcd5e", "#14976b", "#2b67af", "#62b6de", "#f589a3", "#ef562f", "#fc8405"]
+            p.noFill();
+            p.strokeWeight(this.b);
+            p.stroke(colors[this.c]);
+            p.arc(this.x, this.y, this.d, this.d, this.start, this.stop);
+        }
     }
-
-    display() {
-        let colors = ["#abcd5e", "#14976b", "#2b67af", "#62b6de", "#f589a3", "#ef562f", "#fc8405"]
-        p.noFill();
-        p.strokeWeight(this.b);
-        p.stroke(colors[this.c]);
-        p.arc(this.x, this.y, this.d, this.d, this.start, this.stop);
-    }
 }
-

@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function eight(inst: p5) {
-    p = inst;
+export default function eight(p: p5) {
 
     const r = 120;
     let t = 0;

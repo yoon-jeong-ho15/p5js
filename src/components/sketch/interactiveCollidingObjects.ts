@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function interactiveCollidingObjects(inst: p5) {
-    p = inst;
+export default function interactiveCollidingObjects(p: p5) {
     let circles: Circle[] = [];
     let rectagles: Rectangle[] = [];
     let ball: Ball;
@@ -37,118 +34,118 @@ export default function interactiveCollidingObjects(inst: p5) {
         }
 
     }
-}
 
-class Circle {
-    x: number;
-    y: number;
-    r: number;
-    dy: number;
-    collide: boolean;
-    circle: boolean;
+    class Circle {
+        x: number;
+        y: number;
+        r: number;
+        dy: number;
+        collide: boolean;
+        circle: boolean;
 
-    constructor() {
-        this.x = p.random(0, p.width);
-        this.y = p.random(-50, p.height);
-        this.r = p.random(10, 20);
-        this.dy = 2;
-        this.collide = false;
-        this.circle = true;
-    }
-
-    drawCircle() {
-        if (this.collide) {
-            p.fill(255, 255, 0, 100);
-        } else {
-            p.fill(255, 0, 0, 100);
+        constructor() {
+            this.x = p.random(0, p.width);
+            this.y = p.random(-50, p.height);
+            this.r = p.random(10, 20);
+            this.dy = 2;
+            this.collide = false;
+            this.circle = true;
         }
-        p.noStroke();
-        p.ellipse(this.x, this.y, this.r * 2, this.r * 2);
-    }
 
-    moveCircle() {
-        this.y += this.dy;
-
-    }
-}
-
-class Rectangle {
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-    dy: number;
-    collide: boolean;
-
-    constructor() {
-        this.x = p.random(0, p.width);
-        this.y = p.random(-50, p.height);
-        this.w = p.random(10, 20);
-        this.h = p.random(10, 20);
-        this.dy = 2;
-        this.collide = false;
-    }
-
-    drawRect() {
-        if (this.collide) {
-            p.fill(255, 255, 0, 100);
-        } else {
-            p.fill(255, 0, 255, 100);
-        }
-        p.rect(this.x, this.y, this.w, this.h);
-    }
-
-    moveRect() {
-        this.y += this.dy;
-    }
-}
-class Ball {
-    x: number;
-    y: number;
-    r: number;
-
-    constructor(x: number, y: number) {
-        this.x = x;
-        this.y = y;
-        this.r = 25;
-    }
-
-    drawBall() {
-        p.fill(100);
-        p.ellipse(this.x, this.y, this.r * 2, this.r * 2);
-    }
-
-    collided(object: Circle | Rectangle) {
-        if (object.circle) {
-            let distance = p.dist(this.x, this.y, object.x, object.y);
-            if (distance < this.r + object.r) {
-                object.collide = true;
+        drawCircle() {
+            if (this.collide) {
+                p.fill(255, 255, 0, 100);
             } else {
-                object.collide = false;
+                p.fill(255, 0, 0, 100);
             }
-        } else {
-            let closeX = object.x;
-            let closeY = object.y;
-
-            if (this.x < object.x) {
-                closeX = object.x;
-            } else if (this.x > object.x + object.w) {
-                closeX = object.x + object.w;
-            }
-
-            if (this.y < object.y) {
-                closeY = object.y
-            } else if (this.y > object.y + object.h) {
-                closeY = object.y + object.h;
-            }
-
-            let distance = p.dist(this.x, this.y, closeX, closeY);
-            if (distance < this.r) {
-                object.collide = true;
-            } else {
-                object.collide = false;
-            }
+            p.noStroke();
+            p.ellipse(this.x, this.y, this.r * 2, this.r * 2);
         }
 
+        moveCircle() {
+            this.y += this.dy;
+
+        }
+    }
+
+    class Rectangle {
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        dy: number;
+        collide: boolean;
+
+        constructor() {
+            this.x = p.random(0, p.width);
+            this.y = p.random(-50, p.height);
+            this.w = p.random(10, 20);
+            this.h = p.random(10, 20);
+            this.dy = 2;
+            this.collide = false;
+        }
+
+        drawRect() {
+            if (this.collide) {
+                p.fill(255, 255, 0, 100);
+            } else {
+                p.fill(255, 0, 255, 100);
+            }
+            p.rect(this.x, this.y, this.w, this.h);
+        }
+
+        moveRect() {
+            this.y += this.dy;
+        }
+    }
+    class Ball {
+        x: number;
+        y: number;
+        r: number;
+
+        constructor(x: number, y: number) {
+            this.x = x;
+            this.y = y;
+            this.r = 25;
+        }
+
+        drawBall() {
+            p.fill(100);
+            p.ellipse(this.x, this.y, this.r * 2, this.r * 2);
+        }
+
+        collided(object: Circle | Rectangle) {
+            if (object instanceof Circle) {
+                let distance = p.dist(this.x, this.y, object.x, object.y);
+                if (distance < this.r + object.r) {
+                    object.collide = true;
+                } else {
+                    object.collide = false;
+                }
+            } else {
+                let closeX = object.x;
+                let closeY = object.y;
+
+                if (this.x < object.x) {
+                    closeX = object.x;
+                } else if (this.x > object.x + object.w) {
+                    closeX = object.x + object.w;
+                }
+
+                if (this.y < object.y) {
+                    closeY = object.y
+                } else if (this.y > object.y + object.h) {
+                    closeY = object.y + object.h;
+                }
+
+                let distance = p.dist(this.x, this.y, closeX, closeY);
+                if (distance < this.r) {
+                    object.collide = true;
+                } else {
+                    object.collide = false;
+                }
+            }
+
+        }
     }
 }

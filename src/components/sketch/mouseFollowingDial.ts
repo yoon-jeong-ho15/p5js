@@ -1,9 +1,6 @@
 import p5 from "p5";
 
-let p: p5;
-
-export default function mouseFollowingDial(inst: p5) {
-    p = inst;
+export default function mouseFollowingDial(p: p5) {
 
     let dials: Dial[][] = [];
     let cols = 20;
@@ -30,30 +27,30 @@ export default function mouseFollowingDial(inst: p5) {
             }
         }
     }
-}
 
-class Dial {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
+    class Dial {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
 
-    constructor(x: number, y: number, width: number, height: number) {
-        this.x = x;
-        this.y = y;
-        this.width = width;
-        this.height = height;
-    }
+        constructor(x: number, y: number, width: number, height: number) {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+        }
 
-    moveDial() {
-        let d = p.dist(p.mouseX, p.mouseY, this.x, this.y);
-        let c = p.map(d, 0, 200, 255, 0, true);
+        moveDial() {
+            let d = p.dist(p.mouseX, p.mouseY, this.x, this.y);
+            let c = p.map(d, 0, 200, 255, 0, true);
 
-        p.push();
-        p.translate(this.x, this.y);
-        p.rotate(p.atan2(p.mouseY - this.y, p.mouseX - this.x));
-        p.fill(c);
-        p.rect(0, 0, this.height, this.width);
-        p.pop();
+            p.push();
+            p.translate(this.x, this.y);
+            p.rotate(p.atan2(p.mouseY - this.y, p.mouseX - this.x));
+            p.fill(c);
+            p.rect(0, 0, this.height, this.width);
+            p.pop();
+        }
     }
 }
